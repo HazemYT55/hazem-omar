@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم HZM.X | حازم</title>
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 🛑 كل الستايل جوه هنا عشان نضمن إنه يشتغل -->
+    <style>
+        :root {
+            --hzm-purple: #a855f7;
+            --hzm-dark: #0b0e14;
+            --hzm-card: rgba(26, 31, 44, 0.9);
+            --hzm-text: #cfd9e6;
+            --hzm-glow: rgba(168, 85, 247, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+        body.hzm-body {
+            background: radial-gradient(circle at top right, #1a1f2c, #0b0e14);
+            color: #f0f3fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hzm-header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 14, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .hzm-back-btn {
+            color: var(--hzm-purple);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .hzm-back-btn:hover {
+            text-shadow: 0 0 10px var(--hzm-glow);
+            transform: translateX(-5px);
+        }
+
+        .hzm-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .hzm-card {
+            background: linear-gradient(145deg, rgba(26, 31, 44, 0.95), rgba(11, 14, 20, 0.95));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 32px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px -10px rgba(168, 85, 247, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hzm-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--hzm-glow) 0%, transparent 60%);
+            opacity: 0.2;
+            animation: rotateGlow 15s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hzm-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hzm-logo-area {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* 🛑 تصغير اللوجو عشان ميطلعش ضخم */
+        .hzm-logo-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--hzm-purple);
+            box-shadow: 0 0 20px var(--hzm-glow);
+            transition: 0.4s;
+            display: inline-block;
+        }
+
+        .hzm-logo-img:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 35px var(--hzm-purple);
+        }
+
+        .hzm-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--hzm-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .hzm-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--hzm-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .hzm-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .hzm-list li {
+            background: rgba(168, 85, 247, 0.05);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            border-right: 4px solid var(--hzm-purple);
+            color: #fff;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .hzm-list li:hover {
+            background: rgba(168, 85, 247, 0.15);
+            transform: translateX(-5px);
+        }
+
+        .hzm-socials {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+            justify-content: center;
+        }
+
+        .hzm-social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            transition: 0.3s;
+        }
+
+        .hzm-social-btn:hover {
+            background: var(--hzm-purple);
+            box-shadow: 0 0 20px var(--hzm-glow);
+            transform: translateY(-3px);
+        }
+
+        /* Loader Animation */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 600px) {
+            .hzm-card { padding: 2rem 1.5rem; }
+            .hzm-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body class="hzm-body">
+
+    <header class="hzm-header">
+        <a href="index.html" class="hzm-back-btn">
+            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+        </a>
+        <div style="font-weight: 800; color: #fff;">
+            HZM<span style="color: var(--hzm-purple);">.X</span>
+        </div>
+    </header>
+
+    <main class="hzm-container">
+        <div class="hzm-card">
+            <div class="hzm-content">
+                
+                <div class="hzm-logo-area">
+                    <!-- ✅ المسار بقى HZM/assets/hzm.png -->
+                    <img src="HZM/assets/hzm.png" alt="HZM Logo" class="hzm-logo-img">
+                </div>
+
+                <h1 class="hzm-title">عالم HZM.X 💜</h1>
+                
+                <div class="hzm-text" style="text-align: center; font-size: 1.4rem; font-weight: 800; color: var(--hzm-purple); min-height: 40px;">
+                    <span id="typing-greeting"></span>
+                </div>
+
+                <div class="hzm-text">
+                    <p>أنا <strong>حازم</strong>، صانع محتوى مصري 🇪🇬، وده عالمي الخاص... عالم <strong>HZM.X</strong>! 💜</p>
+                    <p>هنا مش مجرد قناة جيمينج، هنا هنعيش تجارب ومغامرات وتحديات، ونضحك ونستمتع بكل لحظة! 🎮😂</p>
+                </div>
+
+                <h3 style="color: #fff; margin-top: 2rem;">🎮 إيه اللي هتلاقوه هنا؟</h3>
+                <ul class="hzm-list">
+                    <li>Gameplay وألعاب مختلفة 🎮</li>
+                    <li>تحديات ومنافسات حماسية 🔥</li>
+                    <li>لحظات مجنونة ومواقف غير متوقعة 😂</li>
+                    <li>Reactions وتعليقات على حاجات مختلفة 🎙️</li>
+                    <li>تجارب جديدة ومحتوى متنوع 🚀</li>
+                </ul>
+
+                <div class="hzm-text" style="margin-top: 2rem;">
+                    <p>🇪🇬 المحتوى باللهجة المصرية، وبشخصيتي الحقيقية ومن غير تصنّع!</p>
+                    <p>هدفي إني أقدم محتوى تستمتعوا بيه، وتكونوا جزء من رحلة نجاح <strong>HZM.X</strong> من أول خطوة. ❤️</p>
+                </div>
+
+                <div class="hzm-socials">
+                    <a href="https://www.youtube.com/@hzm.x" target="_blank" class="hzm-social-btn">
+                        <i class="fab fa-youtube"></i> يوتيوب
+                    </a>
+                    <a href="https://www.instagram.com/hzmplays" target="_blank" class="hzm-social-btn">
+                        <i class="fab fa-instagram"></i> إنستقرام
+                    </a>
+                    <a href="https://www.tiktok.com/@hzm.plays" target="_blank" class="hzm-social-btn">
+                        <i class="fab fa-tiktok"></i> تيك توك
+                    </a>
+                    <a href="https://whatsapp.com/channel/0029Vb9b6imEVccDgOWtwU1o" target="_blank" class="hzm-social-btn">
+                        <i class="fab fa-whatsapp"></i> واتساب
+                    </a>
+                </div>
+
+                <p style="margin-top: 2.5rem; text-align: center; color: #a855f7; font-weight: 800; font-size: 1.2rem;">
+                    لسه البداية... واللي جاي أحلى! 🚀<br>
+                    بونجورز... ودووووس! 💜🔥
+                </p>
+
+                <!-- قسم الفيديوهات -->
+                <div class="hzm-videos" style="margin-top: 3rem; background: rgba(26, 31, 44, 0.6); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 24px; padding: 2rem;">
+                    <h3 style="color: #fff; margin-bottom: 1.5rem; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">
+                        <i class="fab fa-youtube" style="color: #ff0000;"></i> أحدث فيديوهات HZM.X
+                    </h3>
+                    <div id="video-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
+                        <div style="border: 4px solid rgba(168, 85, 247, 0.2); border-top: 4px solid var(--hzm-purple); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 2rem auto; grid-column: 1 / -1;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="HZM/hzm.js"></script>
+    <script src="HZM/youtube.js"></script>
+</body>
+</html>

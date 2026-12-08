@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حازم وعمر | ألعاب ورياكت</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- ✅ كل الستايل جوه هنا مباشرة -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { background: linear-gradient(145deg, #0b0e14 0%, #1a1f2c 100%); color: #f0f3fa; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #ffb347; color: #0b0e14; font-weight: 700; padding: 0.8rem 2rem; border-radius: 50px; text-decoration: none; transition: 0.2s; border: 2px solid transparent; box-shadow: 0 8px 20px rgba(255, 180, 71, 0.25); font-size: 1rem; }
+    .btn:hover { background: transparent; color: #ffb347; border-color: #ffb347; transform: scale(1.02); }
+    .btn-outline { background: transparent; color: #ffb347; border: 2px solid #ffb347; box-shadow: none; }
+    .btn-outline:hover { background: #ffb347; color: #0b0e14; }
+    
+    header { padding: 1.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(8px); position: sticky; top: 0; background: rgba(11, 14, 20, 0.85); z-index: 100; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: linear-gradient(135deg, #ffb347, #ff8c42); border-radius: 14px; position: relative; box-shadow: 0 4px 15px rgba(255, 140, 66, 0.4); transition: 0.3s; }
+    .logo-icon::after { content: ''; position: absolute; inset: 2px; background: #1a1f2c; border-radius: 12px; z-index: 1; }
+    .logo-icon i { font-size: 1.8rem; color: #ffb347; z-index: 2; position: relative; }
+    .logo:hover .logo-icon { transform: rotate(-10deg) scale(1.05); }
+    .logo-text { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #ffffff, #ffb347); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .logo-text span { font-weight: 400; -webkit-text-fill-color: #cfd9e6; color: #cfd9e6; }
+    nav ul { display: flex; list-style: none; gap: 2rem; align-items: center; }
+    nav a { text-decoration: none; color: #cfd9e6; font-weight: 600; transition: color 0.2s; font-size: 1.05rem; position: relative; }
+    nav a:hover, nav a.active { color: #ffb347; }
+    nav a::after { content: ''; position: absolute; bottom: -6px; right: 0; width: 0; height: 2px; background: #ffb347; transition: 0.2s; }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    .hero { padding: 5rem 0 6rem; text-align: center; }
+    .hero h1 { font-size: 3.8rem; font-weight: 800; line-height: 1.3; margin-bottom: 1rem; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .hero h1 .highlight { background: linear-gradient(145deg, #ffb347, #ff8c42); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.3rem; color: #e0e6ed; margin-bottom: 2.5rem; max-width: 650px; margin: 0 auto 2.5rem; font-weight: 600; }
+    .hero-buttons { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+
+    .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2.5rem; text-align: center; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); }
+    .section-title::after { content: ''; display: block; width: 70%; height: 4px; background: #ffb347; border-radius: 4px; margin: 0.6rem auto 0; opacity: 0.8; }
+
+    .feature-section { padding: 2rem 0 5rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1rem; }
+    .card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06); padding: 3rem 2rem; border-radius: 28px; transition: 0.25s; text-align: center; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5); }
+    .card:hover { transform: translateY(-8px); border-color: rgba(255, 180, 71, 0.4); background: rgba(255, 255, 255, 0.06); }
+    .card i { font-size: 3.5rem; color: #ffb347; margin-bottom: 1.5rem; }
+    .card h3 { font-size: 1.8rem; margin-bottom: 0.7rem; font-weight: 700; }
+    .card p { color: #b7c2d4; font-size: 1.1rem; }
+
+    .dual-channels { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0 5rem; }
+    .channel-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 32px; text-align: center; transition: 0.25s; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5); overflow: hidden; display: flex; flex-direction: column; }
+    .channel-card:hover { transform: translateY(-6px); border-color: rgba(255, 180, 71, 0.5); background: rgba(255, 255, 255, 0.06); }
+    .channel-banner { width: 100%; height: 160px; object-fit: cover; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .channel-info { padding: 2rem 1.8rem; display: flex; flex-direction: column; align-items: center; flex-grow: 1; }
+    .channel-logo { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 4px solid #1a1f2c; margin-top: -45px; background: #1a1f2c; margin-bottom: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .channel-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .channel-card p { color: #b7c2d4; font-size: 1rem; margin-bottom: 1.8rem; }
+
+    .social-section { margin: 2rem 0 5rem; }
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .social-item { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 1.8rem 1.2rem; text-align: center; transition: 0.25s; text-decoration: none; color: #f0f3fa; display: block; }
+    .social-item:hover { transform: translateY(-5px); border-color: #ffb347; background: rgba(255, 255, 255, 0.08); }
+    .social-item i { font-size: 2.2rem; color: #ffb347; margin-bottom: 0.8rem; }
+    .social-item h4 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+    .social-item p { font-size: 0.9rem; color: #b7c2d4; }
+
+    footer { margin-top: auto; padding: 2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: #8b99ad; font-size: 0.95rem; }
+    footer a { color: #ffb347; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-logo { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; opacity: 0.8; text-decoration: none; }
+    .footer-logo .logo-icon { width: 30px; height: 30px; border-radius: 8px; }
+    .footer-logo .logo-icon::after { border-radius: 6px; }
+    .footer-logo .logo-icon i { font-size: 1.1rem; }
+    .footer-logo .logo-text { font-size: 1.2rem; }
+
+    @media (max-width: 768px) {
+      .dual-channels { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; text-align: center; }
+      nav ul { gap: 1.5rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
+    }
+    @media (max-width: 650px) {
+      .hero h1 { font-size: 2.8rem; }
+      .section-title { font-size: 1.8rem; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-gamepad"></i>
+        </div>
+        <span class="logo-text">حازم <span>و</span> عمر</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">الرئيسية</a></li>
+          <li><a href="hzmpage.html">صفحة حازم</a></li>
+          <li><a href="omarxpage.html">صفحة عمر</a></li>
+          <li><a href="#channels">القنوات</a></li>
+          <li><a href="#social">تابعنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <h1>
+          <span class="highlight">حازم وعمر</span><br />
+          ألعاب ورياكت
+        </h1>
+        <p>الحمدلله، حددنا المحتوى! استعدوا لأقوى جلسات الألعاب وأطرف الرياكتات — فيديوهات جديدة كل أسبوع.</p>
+        <div class="hero-buttons">
+          <a href="https://www.youtube.com/@hzm.x" target="_blank" rel="noopener" class="btn">
+            <i class="fab fa-youtube"></i>قناة حازم
+          </a>
+          <a href="https://www.youtube.com/@HassanAyyad-i4j" target="_blank" rel="noopener" class="btn btn-outline">
+            <i class="fab fa-youtube"></i>قناة عمر
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="feature-section">
+      <div class="container">
+        <h2 class="section-title">محتوانا</h2>
+        <div class="cards">
+          <div class="card">
+            <i class="fas fa-gamepad"></i>
+            <h3>ألعاب (Gaming)</h3>
+            <p>لعب ملحمي، لحظات مضحكة، وتحديات بيننا — من فيفا إلى ماين كرافت وأكثر.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-tv"></i>
+            <h3>رياكت (Reactions)</h3>
+            <p>ردود أفعالنا على الفيديوهات التريند، المقاطع المجنونة، وكل ما يخطف الأنظار.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels" class="container">
+      <h2 class="section-title">قنواتنا على يوتيوب</h2>
+      <div class="dual-channels">
+        
+        <div class="channel-card">
+          <img src="assets/imgaes/HZM/bannarv2.png" alt="Hazem Banner" class="channel-banner">
+          <div class="channel-info">
+            <img src="assets/imgaes/HZM/HZMX.png" alt="Hazem Logo" class="channel-logo">
+            <h3>حازم</h3>
+            <p>عالم HZM.X.. تابعوني على قناتي الخاصة.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+              <a href="hzmpage.html" class="btn">
+                <i class="fas fa-user"></i> صفحة حازم
+              </a>
+              <a href="https://www.youtube.com/@hzm.x" target="_blank" rel="noopener" class="btn btn-outline">
+                <i class="fab fa-youtube"></i> يوتيوب
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="channel-card">
+          <img src="assets/imgaes/OmarX/banner.jpg" alt="Omar Banner" class="channel-banner">
+          <div class="channel-info">
+            <img src="assets/imgaes/OmarX/OmarX.jpg" alt="Omar Logo" class="channel-logo">
+            <h3>عمر</h3>
+            <p>محتوى ألعاب ورياكت حصري.. اشترك الآن.</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+              <a href="omarxpage.html" class="btn">
+                <i class="fas fa-user"></i> صفحة عمر
+              </a>
+              <a href="https://www.youtube.com/@HassanAyyad-i4j" target="_blank" rel="noopener" class="btn btn-outline">
+                <i class="fab fa-youtube"></i> يوتيوب
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="social" class="container social-section">
+      <h2 class="section-title">تابعونا على السوشيال ميديا</h2>
+      <div class="social-grid">
+        <a href="https://www.youtube.com/@hzm.x" target="_blank" rel="noopener" class="social-item">
+          <i class="fab fa-youtube"></i>
+          <h4>يوتيوب - حازم</h4>
+          <p>@hzm.x</p>
+        </a>
+        <a href="https://www.instagram.com/hzmplays" target="_blank" rel="noopener" class="social-item">
+          <i class="fab fa-instagram"></i>
+          <h4>إنستقرام - حازم</h4>
+          <p>@hzmplays</p>
+        </a>
+        <a href="https://www.tiktok.com/@hzm.plays" target="_blank" rel="noopener" class="social-item">
+          <i class="fab fa-tiktok"></i>
+          <h4>تيك توك - حازم</h4>
+          <p>@hzm.plays</p>
+        </a>
+        <a href="https://whatsapp.com/channel/0029Vb9b6imEVccDgOWtwU1o" target="_blank" rel="noopener" class="social-item">
+          <i class="fab fa-whatsapp"></i>
+          <h4>واتساب - حازم</h4>
+          <p>قناة الواتساب</p>
+        </a>
+        <a href="https://www.youtube.com/@HassanAyyad-i4j" target="_blank" rel="noopener" class="social-item">
+          <i class="fab fa-youtube"></i>
+          <h4>يوتيوب - عمر</h4>
+          <p>@HassanAyyad-i4j</p>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbDHaNRJZg3zPZhctp2f" target="_blank" rel="noopener" class="social-item">
+          <i class="fab fa-whatsapp"></i>
+          <h4>واتساب - عمر</h4>
+          <p>قناة الواتساب</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="index.html" class="footer-logo">
+        <div class="logo-icon">
+          <i class="fas fa-gamepad"></i>
+        </div>
+        <span class="logo-text">حازم <span>و</span> عمر</span>
+      </a>
+      <p>© 2025 حازم وعمر — جميع الحقوق محفوظة. صنع بـ <i class="fas fa-heart" style="color: #ffb347;"></i></p>
+      <p style="margin-top: 0.6rem; font-size: 0.9rem;">
+        <a href="https://www.youtube.com/@hzm.x" target="_blank" rel="noopener">حازم</a> ·
+        <a href="https://www.youtube.com/@HassanAyyad-i4j" target="_blank" rel="noopener">عمر</a> ·
+        <a href="#">الخصوصية</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
